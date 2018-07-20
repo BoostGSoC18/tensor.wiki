@@ -64,6 +64,8 @@ Important discussion topics and proposals for uBLAS can be found on the kanban b
 Future work for this tensor extentsion of uBLAS can be found on the kanban board [future work](https://github.com/BoostGSoC18/tensor/projects/1#column-2802493) column.
 
 
+***
+
 ### Acknowledgement
 I would like to thank both of my mentors and especially Stefan. We had very open discussions about the design of the tensor extension. I enjoyed it very much. 
 
