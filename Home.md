@@ -11,11 +11,9 @@ provides BLAS level 1, 2, 3 functionality for dense, packed and sparse matrices.
 Google Summer of Code is a global program focused on bringing more student developers into open source software development. More information can be found [here](https://summerofcode.withgoogle.com/). A project description on the GSoC site can be found [here](https://summerofcode.withgoogle.com/projects/#5051709768859648).
 
 ### Proposal
-* The GSoC 2018 project proposal from Boost.uBLAS is to add tensors to the uBLAS library. The proposal can be found [here](https://github.com/boostorg/boost/wiki/Boost-Google-Summer-of-Code-2018#project-2--add-support-for-tensors).
+* The initial GSoC 2018 project proposal from Boost.uBLAS is to add tensors to the uBLAS library. The proposal can be found [here](https://github.com/boostorg/boost/wiki/Boost-Google-Summer-of-Code-2018#project-2--add-support-for-tensors).
+* My project proposal for Boost and GSoC is [here]()
 
-<!---
-All the details of my proposal of GSoC 2017.
-* [Proposal](https://github.com/BoostGSoC17/geometry/wiki/Proposal)
 ### Implementation
 #### Branch
 All the branch information during the whole process of GSoC 2017, including formal coding and programming competency test.
