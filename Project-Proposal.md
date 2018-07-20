@@ -89,3 +89,48 @@ e.g. `C[“ijk”] = A[“kab”] * B[“akb”]; // see [4]`
 e.g. `einsum<Index<k,a,b>,Index<a,k,b>,Index<i,j,k>>(A,B,C); // see [17] ` 
   * Member functions with explicit indexing with a vector of integers (runtime indexing):
 e.g. `auto C = A.times_tensor(B,2,vector{1,2,3},vector{2,1,3}); // see [5] or [3]`
+
+
+### Deciding on the template parameters of the template class tensor
+Selection and decision on template parameters of the template class tensor will affect the compile time and the quality of the assembly code, thus the execution time of tensor expressions. Setting the dimensions as a compile-time parameters using variadic templates enables the compiler to appropriately use its cost model to unroll loops and generate vector instructions for all tensor operations. Setting the order as a compile time variable will allow to appropriately inline functions. For multilinear algebra algorithms such as higher-order singular value decomposition, runtime-variable dimensions is the first option. 
+
+### Conceptualizing Multidimensional Iterator
+Conceptualizing Multidimensional Iterator and multidimensional ranges can be cumbersome. It is questionable if it is efficient to iterate over the multi-index space with multidimensional iterators. It might be advantageous to use factory class to generate dimension specific iterators and to have random access iterator for each recursion level of the tensor algorithm. We will use the design choices that has been made in [16] and [5].
+
+### Verification
+Testing of C++ specific will be performed with Boost Test Library. We might also consider to validate the tensor multiplication results with the output of the Matlab-Toolbox presented in [6].
+
+### Related Work
+We have identified the following libraries that are publicly available at GitHub.
+* [Xtensor](https://github.com/QuantStack/xtensor.git)
+* [ITensor](https://github.com/Itensor/ITensor.git)
+* [Boost.MultiArray [1]](https://github.com/boostorg/multi_array.git)
+* [Blitz++     [2]](https://github.com/blitzpp/blitz.git)
+* [Eigen.Tensor [3]](https://github.com/eigenteam/eigen-git-mirror.git)
+* [Cyclops [4]](https://github.com/cyclops-community/ctf.git)
+* [Fastor     [17]](https://github.com/romeric/Fastor)
+
+The libraries are designed for different application areas or computing systems and therefore exhibit features. We plan to investigate those and to identify similarities within the libraries. Important aspects for the numerical multilinear algebra will be integrated into our work.
+
+### Future Work
+In future we plan to accelerate tensor operations for data- and thread-parallel execution. Another feature of the library would be to support sparse tensors and its related operations.
+
+### Literature 
+[1] Garcia, Ronald, and Andrew Lumsdaine. "MultiArray: a C++ library for generic programming with arrays." Software: Practice and Experience 35.2 (2005): 159-188.  
+[2] Veldhuizen, Todd L. "Blitz++: The library that thinks it is a compiler." Advances in Software tools for scientific computing. Springer, Berlin, Heidelberg, 2000. 57-87.  
+[3] Abadi, Martín, et al. "TensorFlow: A System for Large-Scale Machine Learning." OSDI. Vol. 16. 2016.  
+[4] Solomonik, Edgar, et al. "Cyclops tensor framework: Reducing communication and eliminating load imbalance in massively parallel contractions." Parallel & Distributed Processing (IPDPS), 2013 IEEE 27th International Symposium on. IEEE, 2013.  
+[5] Bassoy, C. "TLib: A Flexible C++ Tensor Framework for Numerical Tensor Calculus." arXiv preprint arXiv:1711.10912 (2017).  
+[6] Bader, Brett W., and Tamara G. Kolda. "Algorithm 862: MATLAB tensor classes for fast algorithm prototyping." ACM Transactions on Mathematical Software (TOMS) 32.4 (2006): 635-653.  
+[7] Springer, Paul, and Paolo Bientinesi. "Design of a High-Performance GEMM-like Tensor–Tensor Multiplication." ACM Transactions on Mathematical Software (TOMS) 44.3 (2018): 28.  
+[8] Matthews, Devin A. "High-performance tensor contraction without BLAS." arXiv preprint arXiv:1607.00291 (2016).  
+[9] Matthews, Devin A. "High-performance tensor contraction without transposition." SIAM Journal on Scientific Computing 40.1 (2018): C1-C24.  
+[10] Cichocki, Andrzej, et al. "Tensor decompositions for signal processing applications: From two-way to multiway component analysis." IEEE Signal Processing Magazine 32.2 (2015): 145-163.  
+[11] Wei, Yimin, and Weiyang Ding. Theory and computation of tensors: multi-dimensional arrays. Academic Press, 2016.  
+[12] Bassoy, C., et al. "Fast Higher-Order Functions for Tensor Calculus with Tensors and Subtensors." To appear in Procedia Computer Science (2018) 
+[13] Springer, Paul, Jeff R. Hammond, and Paolo Bientinesi. "TTC: A high-performance compiler for tensor transpositions." ACM Transactions on Mathematical Software (TOMS) 44.2 (2017): 15.  
+[14] Cichocki, Andrzej. "Tensor Networks for Dimensionality Reduction, Big Data and Deep Learning." Advances in Data Analysis with Computational Intelligence Methods (2018).  
+[15] Cichocki, Andrzej, et al. "Tensor decompositions for signal processing applications: From two-way to multiway component analysis." IEEE Signal Processing Magazine 32.2 (2015): 145-163.  
+[16] Aragón, Alejandro M. "A C++ 11 implementation of arbitrary-rank tensors for high-performance computing." Computer Physics Communications 185.6 (2014): 1681-1696.  
+[17] Poya, Roman, Antonio J. Gil, and Rogelio Ortigosa. "A high performance data parallel tensor contraction framework: Application to coupled electro-mechanics." Computer Physics Communications 216 (2017): 35-52. 
+[18] Kolda, Tamara G., and Brett W. Bader. "Tensor decompositions and applications." SIAM review 51.3 (2009): 455-500.  
