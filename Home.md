@@ -57,6 +57,9 @@ The documentation is added in the uBLAS [documentation](https://github.com/Boost
 #### Example Code
 Example code is placed in the [example](https://github.com/BoostGSoC18/tensor/tree/tensor/examples/tensor) folder.
 
+#### Pull Request and Comparison
+A diff comparison between the development branch and this tensor branch is given [here](https://github.com/boostorg/ublas/compare/develop...BoostGSoC18:tensor).
+
 #### Proposals for uBLAS
 Important discussion topics and proposals for uBLAS can be found on the kanban board [proposals](https://github.com/BoostGSoC18/tensor/projects/1#column-2788019) column.
 
