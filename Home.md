@@ -38,9 +38,7 @@ According to my project proposal, I have defined **seven** milestones each of wh
 6. [Einstein Notation](https://github.com/BoostGSoC18/tensor/milestone/6) with completed [tasks](https://github.com/BoostGSoC18/tensor/milestone/6?closed=1)
 7. [Documentation](https://github.com/BoostGSoC18/tensor/milestone/7) with the completed [tasks](https://github.com/BoostGSoC18/tensor/milestone/7?closed=1)
 
-#### Discussions
-Many issues like the number of were Discussions were held 
-
+***
 
 ### Implementation
 
@@ -51,7 +49,13 @@ All the branch information during the whole process of GSoC 2018, including issu
 The commit list can be found [here](https://github.com/BoostGSoC18/tensor/commits).
 
 #### Source Code
-With only few exceptions, the original code of uBLAS have not been changed
+With only few [exceptions](), the original code of the uBLAS's development branch has not been modified. Source code of the tensor extension is placed within the [tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/include/boost/numeric/ublas/tensor) folder. However, all necessary header files are included in the file [tensor.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor.hpp).
+
+#### Documentation
+The documentation is added in the [documentation](https://github.com/BoostGSoC18/tensor/tree/tensor/doc) folder and more specifically in the [tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/doc/tensor) documentation folder.
+
+#### Example Code
+Example code is placed in the [example](https://github.com/BoostGSoC18/tensor/tree/tensor/examples/tensor) folder.
 
 
 #### Proposals for uBLAS
