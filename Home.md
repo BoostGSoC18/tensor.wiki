@@ -12,7 +12,7 @@ Google Summer of Code is a global program focused on bringing more student devel
 
 ### Proposal
 * The initial GSoC 2018 project proposal from Boost.uBLAS is to add tensors to the uBLAS library. The proposal can be found [here](https://github.com/boostorg/boost/wiki/Boost-Google-Summer-of-Code-2018#project-2--add-support-for-tensors).
-* My project proposal for Boost and GSoC is [here]()
+* My project proposal for Boost and GSoC is [here](https://github.com/BoostGSoC18/tensor/wiki/Project-Proposal)
 
 <!---
 ### Implementation
