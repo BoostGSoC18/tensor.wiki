@@ -28,7 +28,7 @@ My mentors were [David Bellot](https://github.com/yimyom) and [Stefan Seefeld](h
 ### Project Management
 
 #### Milestones and Tasks
-According to my project proposal, I have defined **seven** milestones each of which are two weeks heavy. Every milestone contains several issues or tasks. All milestones and thus issues are completed. A complete list of all completed issues is provided [here](https://github.com/BoostGSoC18/tensor/projects/1#column-2787605).
+According to my project proposal, I have defined **seven** milestones each of which are two weeks heavy. Every milestone contains several issues or tasks. All milestones and thus issues are completed. A complete list of all completed issues is provided witin the [Done](https://github.com/BoostGSoC18/tensor/projects/1#column-2787605) column of the kanban board.
 
 1. [Community Bonding](https://github.com/BoostGSoC18/tensor/milestone/2) with completed [tasks](https://github.com/BoostGSoC18/tensor/milestone/2?closed=1).
 2. [Tensor Template Class](https://github.com/BoostGSoC18/tensor/milestone/1) with completed [tasks](https://github.com/BoostGSoC18/tensor/milestone/1?closed=1)
