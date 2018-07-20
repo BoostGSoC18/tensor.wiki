@@ -1,6 +1,5 @@
-## GSoC 2018 Adding Tensor to uBLAS
+This wiki describes the implementation of Boost's 2018 GSoC project: adding tensor support to Boost's uBLAS
 
-Implementation of Boost's 2018 GSoC Project: Boost.uBLAS: Adding Tensor to uBLAS
 ### General
 #### Boost​
 Boost is a collection of free, peer-reviewed C++ libraries. We emphasize libraries that work well with the C++ Standard Library. Boost libraries are intended to be widely useful, and usable across a broad spectrum of applications. The Boost license encourages both commercial and non-commercial use.
