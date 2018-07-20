@@ -43,13 +43,13 @@ According to my project proposal, I have defined **seven** milestones each of wh
 ### Implementation
 
 #### Branch
-All the branch information during the whole process of GSoC 2018, including issues, milestones and the kanban board are in the branch [tensor](https://github.com/BoostGSoC18/tensor) that is a fork of [uBLAS](https://github.com/boostorg/ublas).
+All the branch information during the whole process of GSoC 2018, including issues, milestones and the kanban board are in the branch [tensor](https://github.com/BoostGSoC18/tensor) that is a fork of [uBLAS](https://github.com/boostorg/ublas). In summary there **TODO**
 
 #### Commit List
 The commit list can be found [here](https://github.com/BoostGSoC18/tensor/commits).
 
 #### Source Code
-With only few [exceptions](), the original code of the uBLAS's development branch has not been modified. Source code of the tensor extension is placed within the [tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/include/boost/numeric/ublas/tensor) folder. However, all necessary header files are included in the file [tensor.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor.hpp).
+With only few [exceptions](), the original code of the uBLAS's development branch has not been modified. Source code of the tensor extension is placed within the [tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/include/boost/numeric/ublas/tensor) folder. However, all necessary header files are included in the file [tensor.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor.hpp). Details about implementation and design differing from the development branch is given [here](https://github.com/BoostGSoC18/tensor/blob/tensor/CHANGES.md).
 
 #### Documentation
 The documentation is added in the uBLAS [documentation](https://github.com/BoostGSoC18/tensor/tree/tensor/doc) folder and more specifically in the [tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/doc/tensor) documentation folder.
@@ -58,7 +58,7 @@ The documentation is added in the uBLAS [documentation](https://github.com/Boost
 Example code is placed in the [example](https://github.com/BoostGSoC18/tensor/tree/tensor/examples/tensor) folder.
 
 #### Pull Request and Comparison
-A diff comparison between the development branch and this tensor branch is given [here](https://github.com/boostorg/ublas/compare/develop...BoostGSoC18:tensor).
+A diff comparison between the development branch and this tensor branch is given [here](https://github.com/boostorg/ublas/compare/develop...BoostGSoC18:tensor). The tensor branch can be **automatically merged**.
 
 #### Proposals for uBLAS
 Important discussion topics and proposals for uBLAS can be found on the kanban board [proposals](https://github.com/BoostGSoC18/tensor/projects/1#column-2788019) column.
