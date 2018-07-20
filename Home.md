@@ -57,7 +57,6 @@ The documentation is added in the uBLAS [documentation](https://github.com/Boost
 #### Example Code
 Example code is placed in the [example](https://github.com/BoostGSoC18/tensor/tree/tensor/examples/tensor) folder.
 
-
 #### Proposals for uBLAS
 Important discussion topics and proposals for uBLAS can be found on the kanban board [proposals](https://github.com/BoostGSoC18/tensor/projects/1#column-2788019) column.
 
@@ -65,14 +64,7 @@ Important discussion topics and proposals for uBLAS can be found on the kanban b
 Future work for this tensor extentsion of uBLAS can be found on the kanban board [future work](https://github.com/BoostGSoC18/tensor/projects/1#column-2802493) column.
 
 
-
-<!---
-#### Reports
-The weekly reports, which can demonstrate the work that was done during the program.
-* [Reports](https://github.com/BoostGSoC17/geometry/wiki/Reports)
 ### Acknowledgement
-Thank my mentor Vissarion Fysikopoulos(fisikop@gmail.com), Adam Wulkiewiczand(adam.wulkiewicz@gmail.com)and Boost C++ Libraies for the superb guidance and support which gave throughout the project.As well as I would like to thank GOOGLE for giving me this opportunity to have a valuable,amazing Summer.
-I am willing to continue developing and contributing to Boost.Geometry and Boost community . And I would like to expand and optimize other functions from Boost, the work I do will indeed improve engineering ability and abundant my experience of coding for open source community.
+I would like to thank both of my mentors and especially Stefan. We had very open discussions about the design of the tensor extension. I enjoyed it very much. 
 
---->
 
