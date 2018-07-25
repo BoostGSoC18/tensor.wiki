@@ -43,7 +43,7 @@ According to my project proposal, I have defined **seven** milestones each of wh
 ### Implementation
 
 #### Branch
-All the branch information during the whole process of GSoC 2018, including issues, milestones and the kanban board are in the branch [tensor](https://github.com/BoostGSoC18/tensor) that is a fork of [uBLAS](https://github.com/boostorg/ublas). My total contribution (number of total commits, etc.) can be viewed [here](https://github.com/BoostGSoC18/tensor/pulse).
+All the branch information during the whole process of GSoC 2018, including issues, milestones and the kanban board are in the branch [tensor](https://github.com/BoostGSoC18/tensor) that is a fork of [uBLAS](https://github.com/boostorg/ublas). My total contribution (number of total commits, etc.) can be viewed [here](https://github.com/BoostGSoC18/tensor/graphs/contributors).
 
 #### Commit List
 The commit list can be found [here](https://github.com/BoostGSoC18/tensor/commits).
