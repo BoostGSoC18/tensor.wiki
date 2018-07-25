@@ -8,5 +8,5 @@
   * [Milestones and Tasks](https://github.com/BoostGSoC18/tensor/wiki#milestones-and-tasks)
 * [Implementation](https://github.com/BoostGSoC18/tensor/wiki#implementation)
   * [Commit History](https://github.com/BoostGSoC18/tensor/commits)
-  * [Pull Request](https://github.com/boostorg/ublas/compare/develop...BoostGSoC18:tensor)
-  * [Modifications](https://github.com/BoostGSoC18/tensor/wiki/Modification)
+  * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC18:tensor)
+  * [Major Changes](https://github.com/BoostGSoC18/tensor/wiki/Modification)
