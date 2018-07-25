@@ -1,5 +1,3 @@
-Changes
-=====
 While the tensor template class and its auxiliary classes inherits the implementation style of the matrix and vector template class, they deviate in some points. This document shall give an overview of the changes.
 
 ## Concept [Tensor]
