@@ -2,9 +2,15 @@
 
 Following the documentation style of Boost.uBLAS, the HTML documentation is in the [doc](https://github.com/BoostGSoC18/tensor/tree/tensor/doc) and [doc/tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/doc/tensor) directories. Additionally, most functions and data structures are doxygen documented. This page shall provide an overview and demonstrate how uBLAS was extended with tensors. Note that complete examples are found in [examples/tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/examples/tensor) directory.
 
-## Tensor Template
+## Tensor
 
-## Tensor Math Operations
+### Construction
+
+### Indexing
+
+### Reshaping
+
+## Tensor Operations
 
 ### Entrywise Operations
 
@@ -26,10 +32,23 @@ Entrywise tensor operations perform a binary or unary operations on tensor, matr
 Tensor assignments perform a binary or unary operations on tensor, matrix and vector elements with the same multi-index. The operators are overloaded and implemented in [operators_arithmetic.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/operators_arithmetic.hpp). Note that the implementation evaluates the expression.
 
 
-| Operations                    |Operators         | Example             |
-| ------------------------------|:----------------:|---------------------|
-| Operations with Tensors       | `+=,-=,/=,*=`    |`Z += X;`, `Z *= Y;` |
-| Operations with Scalars       | `+=,-=,/=,*=`    |`Z += 4;`            |
+| Operations                         |Operators         | Example             |
+| -----------------------------------|:----------------:|---------------------|
+| Operations with Tensors            | `+=,-=,/=,*=`    |`Z += X;`, `Z *= Y;` |
+| Operations with Tensor Expressions | `+=,-=,/=,*=`    |`Z += X*Z + 3;`      |
+| Operations with Scalars            | `+=,-=,/=,*=`    |`Z += 4;`            |
+
+
+### Comparison
+
+Comparison operations compare tensor elements with the same multi-index. The operators are overloaded and implemented in [operators_comparison.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/operators_comparison.hpp). Consequently all objects must have the same shape. Note that all comparisons are evaluated when the compare operator is encountered and expression objects are not generated.
+
+| Operations                      |Operators           | Example  |
+| --------------------------------|:------------------:|----------|
+| Tensors                         | `==,!=,<,>,<=,>=`  |`X==Y && Y!=Z;`|
+| Tensor Expressions              | `==,!=,<,>,<=,>=`  |`X*Y <= Y/Z;`| 
+| Tensors with Scalars            | `==,!=,<,>,<=,>=`  |`X==Y && 3*Z<=4;`|
+
 
 ### Free Functions
 
