@@ -6,6 +6,8 @@ Following the documentation style of Boost.uBLAS, the tensor code documentation 
 
 ### Entrywise Operations
 
+Entrywise tensor operations perform a binary or unary operations on tensor, matrix and vector elements with the same multi-index. The operators are overloaded and implemented in [operators_arithmetic.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/operators_arithmetic.hpp).
+
 | Operations                      |Operators         | Example       |
 | --------------------------------|:----------------:|---------------|
 | Binary Operations with Tensors  | `+,-,/,*`        |`auto Z = X*Y;`| 
