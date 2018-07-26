@@ -31,7 +31,8 @@ I did not fully comprehend the reason behind the Matrix/Vector/Scalar Expression
 
 ### Tensor Expression
 
-* Tensor expression returns only const reference to the derived expression type
+* Tensor expression template only returns a const reference to the derived expression type
+* Binary and unary tensor expression templates only return a const reference with the access operator
 
 
 ### Matrix Expression
