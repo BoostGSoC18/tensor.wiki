@@ -18,14 +18,14 @@ Entrywise tensor operations perform a binary or unary operations on tensor, matr
 
 | Operations                      |Operators         | Example  |
 | --------------------------------|:----------------:|----------|
-| Binary Operations with Tensors  | `+,-,/,*`        |`Z = X*Y;`|
-| Binary Operations with Tensor Expressions  | `+,-,/,*`        |`Z = X*Y + X/Y;`| 
-| Binary Operations with Matrices | `+,-,/,*`        |`Z = X*A;`|
-| Binary Operations with Tensor/Matrix Expressions  | `+,-,/,*`        |`Z = B*Y + A/Y;`| 
-| Binary Operations with Vectors  | `+,-,/,*`        |`Z = X*v;`|
-| Binary Operations with Tensor/Vector Expressions  | `+,-,/,*`        |`Z = X*u + v/Y;`| 
-| Binary Operations with Scalars  | `+,-,/,*`        |`Z = 4*X;`|
-| Unary Operations                | `+,-`            |`Z = -X;` |
+| Binary Operations with Tensors  | `+`,`-`,`/`,`*`        |`Z = X*Y;`|
+| Binary Operations with Tensor Expressions  | `+`,`-`,`/`,`*`        |`Z = X*Y + X/Y;`| 
+| Binary Operations with Matrices | `+`,`-`,`/`,`*`        |`Z = X*A;`|
+| Binary Operations with Tensor/Matrix Expressions  | `+`,`-`,`/`,`*`       |`Z = B*Y + A/Y;`| 
+| Binary Operations with Vectors  | `+`,`-`,`/`,`*`       |`Z = X*v;`|
+| Binary Operations with Tensor/Vector Expressions  | `+`,`-`,`/`,`*`        |`Z = X*u + v/Y;`| 
+| Binary Operations with Scalars  | `+`,`-`,`/`,`*`        |`Z = 4*X;`|
+| Unary Operations                | `+`,`-`            |`Z = -X;` |
 
 ### Computed Assignment
 
@@ -34,9 +34,9 @@ Tensor assignments perform a binary or unary operations on tensor, matrix and ve
 
 | Operations                         |Operators         | Example             |
 | -----------------------------------|:----------------:|---------------------|
-| Operations with Tensors            | `+=,-=,/=,*=`    |`Z += X;`, `Z *= Y;` |
-| Operations with Tensor Expressions | `+=,-=,/=,*=`    |`Z += X*Z + 3;`      |
-| Operations with Scalars            | `+=,-=,/=,*=`    |`Z += 4;`            |
+| Operations with Tensors            | `+=`,`-=`,`/=`,`*=`    |`Z += X;`, `Z *= Y;` |
+| Operations with Tensor Expressions | `+=`,`-=`,`/=`,`*=`    |`Z += X*Z + 3;`      |
+| Operations with Scalars            | `+=`,`-=`,`/=`,`*=`    |`Z += 4;`            |
 
 
 ### Comparison
@@ -45,9 +45,9 @@ Comparison operations compare tensor elements with the same multi-index. The ope
 
 | Operations                      |Operators           | Example  |
 | --------------------------------|:------------------:|----------|
-| Tensors                         | `==,!=,<,>,<=,>=`  |`X==Y && Y!=Z;`|
-| Tensor Expressions              | `==,!=,<,>,<=,>=`  |`X*Y <= Y/Z;`| 
-| Tensors with Scalars            | `==,!=,<,>,<=,>=`  |`X==Y && 3*Z<=4;`|
+| Tensors                         | `==`,`!=`,`<`,`>`,`<=`,`>=`  |`X==Y && Y!=Z;`|
+| Tensor Expressions              | `==`,`!=`,`<`,`>`,`<=`,`>=`  |`X*Y <= Y/Z;`| 
+| Tensors with Scalars            | `==`,`!=`,`<`,`>`,`<=`,`>=`  |`X==Y && 3*Z<=4;`|
 
 
 ### Free Functions
