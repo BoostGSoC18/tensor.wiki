@@ -29,6 +29,11 @@ I did not fully comprehend the reason behind the Matrix/Vector/Scalar Expression
 * Single-index access for fast tensor access included.
 * Single-index access for tensor expression templates used instead of multi-index.
 
+### Tensor Expression
+
+* Tensor expression returns only const reference to the derived expression type
+
+
 ### Matrix Expression
 * Single-Index Access included.
 
