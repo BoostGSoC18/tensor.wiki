@@ -66,3 +66,9 @@ The following free tensor functions are implemented in [functions.hpp](https://g
 ### Einstein Notation
 
 ## Expression Templates
+
+### Expression Template Types
+There are three types of expression templates that are defined in [expression.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/expression.hpp):
+1. `tensor_expression`
+2. `binary_expression`
+3. `unary_expression`
