@@ -1,6 +1,6 @@
 ## General
 
-Following the documentation style of Boost.uBLAS, the tensor code documentation is located [here](https://github.com/BoostGSoC18/tensor/tree/tensor/doc) and [here](https://github.com/BoostGSoC18/tensor/tree/tensor/doc/tensor). Additionally, most functions and data structures are doxygen documented. This page shall provide an overview and demonstrate how uBLAS was extended with tensors.
+Following the documentation style of Boost.uBLAS, the HTML documentation is in this [directory](https://github.com/BoostGSoC18/tensor/tree/tensor/doc) and also in this [directory](https://github.com/BoostGSoC18/tensor/tree/tensor/doc/tensor). Additionally, most functions and data structures are doxygen documented. This page shall provide an overview and demonstrate how uBLAS was extended with tensors.
 
 ## Tensor Template
 
