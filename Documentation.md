@@ -44,4 +44,6 @@ The following free tensor functions are implemented in [functions.hpp](https://g
 | Inner Product              | `inner_prod()` |`auto a = inner_prod(X,Y);`|
 | Outer Product              | `outer_prod()` |`auto Z = outer_prod(X,Y);`|
 
+### Einstein Notation
+
 ## Expression Templates
