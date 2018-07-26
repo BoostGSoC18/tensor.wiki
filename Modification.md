@@ -1,8 +1,14 @@
 While the tensor template class and its auxiliary classes inherits the implementation style of the matrix and vector template class, they deviate in some points. This document shall give an overview of the changes.
 
-## Concept [Tensor]
+## Concept
 
-* The methods`insert` or `erase` of the tensor concept are renamed by `write` and `read`.
+### Tensor
+
+The methods`insert` or `erase` of the tensor concept are renamed by `write` and `read`.
+
+### Tensor Expression
+
+I did not fully comprehend the reason behind the Matrix/Vector/Scalar Expression concepts, especially the functions and iterators of such. Therefore, I decided to postpone the development of expression concept for tensors.
 
 ## Implementation 
 
