@@ -23,7 +23,7 @@ Following the documentation style of Boost.uBLAS, the tensor code documentation 
 
 ### Free Functions
 
-Free functions for tensor operations is implemented in [functions.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/functions.hpp). Internally they call free functions defined in [multiplication.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/multiplication.hpp) which are implemented in terms of pointers, strides and offsets.
+Free functions for tensor operations is implemented in [functions.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/functions.hpp). Internally they call free functions defined in [multiplication.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/multiplication.hpp) and [algorithms.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/algorithms.hpp) which are implemented in terms of pointers, strides and offsets.
 
 | Operations                 |Operators       | Example                    |
 | ---------------------------|----------------|----------------------------|
