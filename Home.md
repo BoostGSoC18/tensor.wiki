@@ -49,7 +49,10 @@ All the branch information during the whole process of GSoC 2018, including issu
 The commit list can be found [here](https://github.com/BoostGSoC18/tensor/commits).
 
 #### Source Code
-With only few [exceptions](), the original code of the uBLAS's development branch has not been modified. Source code of the tensor extension is placed within the [tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/include/boost/numeric/ublas/tensor) folder. However, all necessary header files are included in the file [tensor.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor.hpp). Details about implementation and design differing from the development branch is given [here](https://github.com/BoostGSoC18/tensor/wiki/Modification).
+With only few [exceptions](), the original code of the uBLAS's development branch has not been modified. Source code of the tensor extension is placed within the [tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/include/boost/numeric/ublas/tensor) folder. However, all necessary header files are included in the file [tensor.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor.hpp). 
+
+#### Major Modifications
+Details about implementation and design differing from the development branch is given [here](https://github.com/BoostGSoC18/tensor/wiki/Modification).
 
 #### Documentation
 The documentation of the code is described on the [documentation](https://github.com/BoostGSoC18/tensor/wiki/Documentation#general) page.
