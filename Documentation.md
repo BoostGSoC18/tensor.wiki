@@ -21,10 +21,16 @@ Following the documentation style of Boost.uBLAS, the tensor code documentation 
 | Operations with Tensors       | `+=,-=,/=,*=`    |`Z += X;`, `Z *= Y;` |
 | Operations with Scalars       | `+=,-=,/=,*=`    |`Z += 4;`            |
 
-### Functions
+### Free Functions
 
-| Operations                 |Operators    | Example                    |
-| ---------------------------|:-----------:|----------------------------|
-| Tensor Transposition       | `trans()`   |`auto Z = trans(X,{4,3,2})` |
-| k-mode Tensor-Times-Vector | `prod()`    |`auto Z = prod(X,v,2);`     |
+Free functions for tensor operations is implemented in [functions.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/functions.hpp). Internally they call free functions defined in [multiplication.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/multiplication.hpp) which are implemented in terms of pointers, strides and offsets.
+
+| Operations                 |Operators       | Example                    |
+| ---------------------------|----------------|----------------------------|
+| Tensor Transposition       | `trans()`      |`auto Z = trans(X,{4,3,2})` |
+| k-mode Tensor-Times-Vector | `prod()`       |`auto Z = prod(X,v,2);`     |
+| k-mode Tensor-Times-Matrix | `prod()`       |`auto Z = prod(X,A,2);`     |
+| Tensor-Times-Tensor        | `prod()`       |`auto Z = prod(X,Y,{1,3});`, `auto Z = prod(X,Y,{1,3},{4,2});` |
+| Inner Product              | `inner_prod()` |`auto a = inner_prod(X,Y);`|
+| Outer Product              | `outer_prod()` |`auto Z = outer_prod(X,Y);`|
 
