@@ -4,7 +4,7 @@ Following the documentation style of Boost.uBLAS, the HTML documentation is in t
 
 ## Tensor
 
-### Construction
+### Constructing
 
 ### Indexing
 
