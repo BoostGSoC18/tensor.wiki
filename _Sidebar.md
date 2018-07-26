@@ -10,3 +10,4 @@
   * [Commit History](https://github.com/BoostGSoC18/tensor/commits)
   * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC18:tensor)
   * [Major Changes](https://github.com/BoostGSoC18/tensor/wiki/Modification)
+  * [Documentation](https://github.com/BoostGSoC18/tensor/wiki/Documentation#general) 
