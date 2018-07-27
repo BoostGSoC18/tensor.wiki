@@ -111,6 +111,11 @@ for(auto& a: A) a = 0;
 
 ## Tensor Operations
 
+For the examples within the tables,
+* tensors  shall be denoted by `X`,`Y`,`Z`
+* matrices shall be denoted by `A`,`B`,`C`
+* vectors  shall be denoted by `u`,`v`,`w`
+
 ### Entrywise Arithmetic Operations
 
 Entrywise arithmetic tensor operations perform a binary or unary operations on tensor, matrix and vector elements with the same multi-index. The operators are overloaded and implemented in [operators_arithmetic.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/operators_arithmetic.hpp). Consequently all objects must have the same shape. Note that none of the operators evaluate the expression but rather construct an expression template with respect to the operation. Expression templates are evaluated when the assignment operator of the tensor is encountered.
