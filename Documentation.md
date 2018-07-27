@@ -7,7 +7,7 @@ Following the documentation style of Boost.uBLAS, the HTML documentation is in t
 The templated class tensor is the base container for dense tensors and also a proxy of a one-dimensional sequence container with random-access. Every element `A(i1 i1,i2,…,ip)` of a `p`-order `(n1xn2x...xnp)`-dimensional tensor `A` is mapped to `j`-th element of a one-dimensional sequence container. The tensor supports the first-order and last-order orientation where the elements along first- or last-dimension, respectively. In case of the two dimensions, first-order and last-order correspond with the column-major and row-major formats. A detailed description of the templateparameters, member types and member functions are given in [tensor.html](https://github.com/BoostGSoC18/tensor/blob/tensor/doc/tensor.html).
 
 ```c++
-template<class T, class F = first_order, class A = std::vector<T,std::allocator<T>> >
+template<class T, class F=first_order, class A=std::vector<T,std::allocator<T>>>
 class tensor;
 ```
 
