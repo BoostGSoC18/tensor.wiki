@@ -26,9 +26,11 @@ class tensor;
 ### Constructing
 There are several constructors available in order to generate an instance of the tensor template class. The most simple ones are exemplified below.
 ```c++
-// Constructs a 3-order tensor with shape extents (3,4,2). Elements are stored in the first-order layout
+// Constructs a 3-order tensor with shape extents (3,4,2). 
+// Elements are stored in the first-order layout
 auto A = tensor<float>{3,4,2}; 
-// Constructs a 4-order tensor with shape extents (5,4,3,2). Elements are stored in the last-order layout
+// Constructs a 4-order tensor with shape extents (5,4,3,2). 
+// Elements are stored in the last-order layout
 auto B = tensor<std::complex<double>,last_order>(shape{5,4,3,2});
 ```
 The shape object is an auxiliary class with which dimension extents are stored. Further documentation is given in [extents.html](https://github.com/BoostGSoC18/tensor/blob/tensor/doc/tensor/extents.html). The user can copy or move construct a tensor object from tensor, matrix and vector expressions. The resulting tensor extents are automatically extracted from the expression.
