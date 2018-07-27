@@ -60,18 +60,37 @@ for(auto i = 0u; i < A.size(2); ++i)
 The user can also call the low-level `data()` member functions that returns a pointer to the first element of the one-dimensional storage array. 
 
 ### Reshaping
-The user is able to dynamically change the order and dimension extents of a tensor instance. He can use the `reshape()` function that internally calls the `resize()` function of the underlying sequence container. If the current size is greater the current number of elements, the container is reduced to its first count elements. If the current size is less than count, additional copies of the specified value are appended.
-
+The user is able to dynamically change the order and dimension extents of a tensor instance. He can use the `reshape()` function that internally calls the `resize()` function of the underlying sequence container.
 ```c++
 auto A = tensor<std::complex<double>,last_order>(shape{5,4,3,2});
 A.reshape(shape{2,3,4,5}); // only reordering of the shape elements
 A.reshape(shape{2,3});  // A is reduced to 6 elements
 A.reshape(shape{4,3});  // Eventually, memory is allocated
 ```
+If the current size is greater the current number of elements, the container is reduced to its first count elements. If the current size is less than count, additional copies of the specified value are appended.
 
 ### Formatted Output
+The tensor library supports formatted output for convenience by overloading the stream operator `operator<<` of the `std::ostream` class for the tensor tempalte class. The formatted output can be used to interact with Matlab or Octave.
+```c++
+auto A = tensor<float>{3,4,2};
+std::iota(A.begin(), A.end(), 0.0f);
+std::cout << "A=" << A << ";" << std::endl;
+/*
+A=cat(3,...
+[ ... 
+0 3 6 9 ; 
+1 4 7 10 ; 
+2 5 8 11 ],...
+[ ... 
+12 15 18 21 ; 
+13 16 19 22 ; 
+14 17 20 23 ]);
+*/
+```
 
-### Interoperability
+
+
+### Using the Standard Library Algorithms
 Similar to the `std::vector` the tensor template class provides (const[reverse]) iterators in order to use algorithms from the C++ standard library. If the multi-index position of a tensor element is not required but a single-index position suffices, all standard algorithms applicable to sequence containers can be used.
 
 For instance, the elementwise initialization from the previous example is accomplished using the `std::iota` function instead of a for loop.
