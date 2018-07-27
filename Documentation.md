@@ -180,10 +180,22 @@ Repeating the description provided by [Mathworld](http://mathworld.wolfram.com/E
 2. Each index can appear at most twice in any term.
 3. Each term must contain identical non-repeated indices.
 
-This implementation provides a convient mechanism to denote tensor contractions and the corresponding tensor contraction operations are called. We povide 27 `Index` instances, `_`,`_a`,`_b`,...,`_y`,`_z`, in the `boost::numeric::ublas::indices` namespace for this purpose. The implementation can be found in [einstein.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/einstein.hpp). Using those indices and the overloaded access member function `operator()` of the tensor tempalte class. The positioning of indices, namely contravariant (upper) and covariant (lower) is neglected. 
-
-
-
+This implementation provides a convient mechanism to denote tensor contractions and the corresponding tensor contraction operations are called. In other words, the `prod()` functions in the [special function](https://github.com/BoostGSoC18/tensor/wiki/Documentation#special-functions) section are encapsulated. The user can choose from 27 `Index` instances, `_`,`_a`,`_b`,...,`_y`,`_z`, in the `boost::numeric::ublas::indices` namespace for this purpose. The implementation can be found in [einstein.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/einstein.hpp). Using those indices and the overloaded access member function `operator()` of the tensor tempalte class. The positioning of indices, namely contravariant (upper) and covariant (lower) is neglected. For instance a 1-mode tensor-times-vector multiplication can now be expressed as follows:
+```c++
+// equivalent to: tensor_t C1 = B1 + prod(A,v1,1);
+tensor_t C1 = B1 + A(_i,_,_) * v1(_i,_);
+```
+Here the index `_` tells the contraction operations to neglect this index position and not contract over that dimension. A 2-mode tensor-times-matrix multiplication is given by the following expression:
+```c++
+// equivalent to: tensor_t C2 = prod(A,B2) + 4;
+tensor_t C2 =  A(_,_j,_) * B2(_,_j) + 4;
+```
+The usage of index types becomes very useful in case of the tensor-tensor-multiplication as it simplifies the tensor contraction expression. 
+```c++
+//equivalent to: tensor_t C2 = T2 + prod(A,B,perm_t{1,2},perm_t{3,1}) + 5;
+tensor_t C2 = T2 + A(_i,_j,_k)*B(_j,_l,_i,_m) + 5;
+```
+For further expamples, see [example_einstein_notation.cpp](https://github.com/BoostGSoC18/tensor/blob/tensor/examples/tensor/example_einstein_notation.cpp).
 ## Expression Templates
 
 ### Expression Template Types
