@@ -169,7 +169,7 @@ The following free tensor functions are implemented in [functions.hpp](https://g
 | Outer Product              | `outer_prod()` |`auto Z = outer_prod(X,Y);`|
 
 ### Einstein Notation
-Repeating the description provided on wolfram page, "Einstein summation is a notational convention for simplifying expressions including summations of vectors, matrices, and general tensors. There are essentially three rules of Einstein summation notation, namely:
+Repeating the description provided by [Mathworld](http://mathworld.wolfram.com/EinsteinSummation.html), "Einstein summation is a notational convention for simplifying expressions including summations of vectors, matrices, and general tensors. There are essentially three rules of Einstein summation notation, namely:
 1. Repeated indices are implicitly summed over.
 2. Each index can appear at most twice in any term.
 3. Each term must contain identical non-repeated indices."
