@@ -12,20 +12,17 @@ Following the documentation style of Boost.uBLAS, the HTML documentation is in t
 
 ## Tensor Operations
 
-### Entrywise Operations
+### Entrywise Arithmetic Operations
 
-Entrywise tensor operations perform a binary or unary operations on tensor, matrix and vector elements with the same multi-index. The operators are overloaded and implemented in [operators_arithmetic.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/operators_arithmetic.hpp). Consequently all objects must have the same shape. Note that none of the operators evaluate the expression but rather construct an expression template with respect to the operation. Expression templates are evaluated when the assignment operator of the tensor is encountered.
+Entrywise arithmetic tensor operations perform a binary or unary operations on tensor, matrix and vector elements with the same multi-index. The operators are overloaded and implemented in [operators_arithmetic.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/operators_arithmetic.hpp). Consequently all objects must have the same shape. Note that none of the operators evaluate the expression but rather construct an expression template with respect to the operation. Expression templates are evaluated when the assignment operator of the tensor is encountered.
 
 | Operations                      |Operators         | Example  |
 | --------------------------------|:----------------:|----------|
-| Binary Operations with Tensors  | `+`,`-`,`/`,`*`        |`Z = X*Y;`|
-| Binary Operations with Tensor Expressions  | `+`,`-`,`/`,`*`        |`Z = X*Y + X/Y;`| 
-| Binary Operations with Matrices | `+`,`-`,`/`,`*`        |`Z = X*A;`|
-| Binary Operations with Tensor/Matrix Expressions  | `+`,`-`,`/`,`*`       |`Z = B*Y + A/Y;`| 
-| Binary Operations with Vectors  | `+`,`-`,`/`,`*`       |`Z = X*v;`|
-| Binary Operations with Tensor/Vector Expressions  | `+`,`-`,`/`,`*`        |`Z = X*u + v/Y;`| 
-| Binary Operations with Scalars  | `+`,`-`,`/`,`*`        |`Z = 4*X;`|
-| Unary Operations                | `+`,`-`            |`Z = -X;` |
+| Binary Operations with Tensors  | `+`,`-`,`/`,`*`  |`Z = X*Y;`|
+| Binary Operations with Matrices | `+`,`-`,`/`,`*`  |`Z = X*A;`|
+| Binary Operations with Vectors  | `+`,`-`,`/`,`*`  |`Z = X*v;`|
+| Binary Operations with Scalars  | `+`,`-`,`/`,`*`  |`Z = 4*X;`|
+| Unary Operations                | `+`,`-`          |`Z = -X;` |
 
 ### Computed Assignment
 
@@ -35,7 +32,6 @@ Tensor assignments perform a binary or unary operations on tensor, matrix and ve
 | Operations                         |Operators         | Example             |
 | -----------------------------------|:----------------:|---------------------|
 | Operations with Tensors            | `+=`,`-=`,`/=`,`*=`    |`Z += X;`, `Z *= Y;` |
-| Operations with Tensor Expressions | `+=`,`-=`,`/=`,`*=`    |`Z += X*Z + 3;`      |
 | Operations with Scalars            | `+=`,`-=`,`/=`,`*=`    |`Z += 4;`            |
 
 
@@ -46,7 +42,6 @@ Comparison operations compare tensor elements with the same multi-index. The ope
 | Operations                      |Operators           | Example  |
 | --------------------------------|:------------------:|----------|
 | Tensors                         | `==`,`!=`,`<`,`>`,`<=`,`>=`  |`X==Y && Y!=Z;`|
-| Tensor Expressions              | `==`,`!=`,`<`,`>`,`<=`,`>=`  |`X*Y <= Y/Z;`| 
 | Tensors with Scalars            | `==`,`!=`,`<`,`>`,`<=`,`>=`  |`X==Y && 3*Z<=4;`|
 
 
@@ -65,10 +60,27 @@ The following free tensor functions are implemented in [functions.hpp](https://g
 
 ### Einstein Notation
 
-## Expression Templates
+## Expressions
 
 ### Expression Template Types
-There are three types of expression templates that are defined in [expression.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/expression.hpp):
-1. `tensor_expression`
-2. `binary_expression`
-3. `unary_expression`
+There are three types of expression templates that are defined in [expression.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/expression.hpp). A more detailed documentation of tensor expressions is given in [tensor_expression.html](https://github.com/BoostGSoC18/tensor/blob/tensor/doc/tensor/tensor_expression.html).
+
+1. The templated class `tensor_expression` is required to be a public base of the `tensor`, `binary_tensor_expression` and `unary_tensor_expression` classes. It inherits from `ublas_expression`.
+2. The templated class `binary_tensor_expression` contains a constant reference to a left and right expression that can be evaluated by using the access operator. It inherits from `tensor_expression`.
+3. The templated class `unary_tensor_expression` contains a constant reference to an expression that can be evaluated by using the access operator. It inherits from `tensor_expression`.
+
+### Expression Generation
+Tensor expressions are generated when binary or unary entrywise operations (see the [above](https://github.com/BoostGSoC18/tensor/wiki/Documentation/_edit#entrywise-operations) description) are encountered. 
+
+
+| Operator Type               | Operand                    |Tensor Expression Type     | Example       |
+|-----------------------------|----------------------------|---------------------------|---------------|
+| Binary Arithmetic Operators | Tensor Expression          | Binary Tensor Expression  |`X*Y`, `X*Y+X` |
+| Binary Arithmetic Operators | Tensor & Matrix Expression | Binary Tensor Expression  |`B*Y-A`        |
+| Binary Arithmetic Operators | Tensor & Vector Expression | Binary Tensor Expression  |`Z*u-A/X`      |
+| Binary Arithmetic Operators | Tensor Expression & Scalar | Unary Tensor Expression   |`Y-3`          |
+| Unary Arithmetic Operators  | Tensor Expression          | Unary Tensor Expression   |`-Z`, `-(X*v)` |
+
+### Expression Evaluation
+
+Expressions are evaluated at latest when the assignment operator is encountered. The evaluation time depends on their types. [Entrywise arithmetic tensor operations](https://github.com/BoostGSoC18/tensor/wiki/Documentation/_edit#entrywise-arithmetic-operations) generate expression objects and are evaluated when the assignment operator is encountered. Other tensor operations such as [computed assignments](https://github.com/BoostGSoC18/tensor/wiki/Documentation/_edit#computed-assignment), [comparison operations](https://github.com/BoostGSoC18/tensor/wiki/Documentation/_edit#comparison) and [special functions](https://github.com/BoostGSoC18/tensor/wiki/Documentation/_edit#special-functions) expression objects are immediately evaluated without generating expression objects. 
