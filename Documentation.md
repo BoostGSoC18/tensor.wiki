@@ -22,6 +22,7 @@ The templated class tensor is the base container for dense tensors and also a pr
 template<class T, class F=first_order, class A=std::vector<T,std::allocator<T>>>
 class tensor;
 ```
+Executable examples are provided in [example_construction_access.cpp](https://github.com/BoostGSoC18/tensor/blob/tensor/examples/tensor/example_construction_access.cpp).
 
 ### Constructing
 There are several constructors available in order to generate an instance of the tensor template class. The most simple ones are exemplified below.
@@ -59,12 +60,34 @@ for(auto i = 0u; i < A.size(2); ++i)
 The user can also call the low-level `data()` member functions that returns a pointer to the first element of the one-dimensional storage array. 
 
 ### Reshaping
+The user is able to dynamically change the order and dimension extents of a tensor instance. He can use the `reshape()` function that internally calls the `resize()` function of the underlying sequence container. If the current size is greater the current number of elements, the container is reduced to its first count elements. If the current size is less than count, additional copies of the specified value are appended.
+
+```c++
+auto A = tensor<std::complex<double>,last_order>(shape{5,4,3,2});
+A.reshape(shape{2,3,4,5}); // only reordering of the shape elements
+A.reshape(shape{2,3});  // A is reduced to 6 elements
+A.reshape(shape{4,3});  // Eventually, memory is allocated
+```
 
 ### Formatted Output
 
 ### Interoperability
+Similar to the `std::vector` the tensor template class provides (const[reverse]) iterators in order to use algorithms from the C++ standard library. If the multi-index position of a tensor element is not required but a single-index position suffices, all standard algorithms applicable to sequence containers can be used.
 
-The interoperablility with the C++ standard library is 
+For instance, the elementwise initialization from the previous example is accomplished using the `std::iota` function instead of a for loop.
+```c++
+std::iota(A.rbegin(), A.rend(), 1.0);
+```
+or even elementwise addition
+```c++
+std::transform(A.begin(), A.end(), B.begin(), C.begin(), std::plus<>{});
+```
+where elements are traversed according to the storage format. Moreover, range-based for-loops can be used.
+```c++
+for(auto& a: A) a = 0;
+```
+
+
 
 
 ## Tensor Operations
