@@ -42,13 +42,21 @@ tensor<float> A = matrix<float>(3,4) + tensor<float>{3,4};
 ``` 
 ### Accessing Elements
 
-Users of the tensor object can access elements can be done either with a single-index accessing the underlying one-dimensional container or with a multi-index that is translated into a single-index. In case of the single-index read or write access, one can use the `operator[]` or `at()` member function.
+Users of the tensor object can access elements can be done either with a single-index accessing the underlying one-dimensional container or with a multi-index that is translated into a single-index.
+
+The user can read from and write to the tensor with a **single-index** using the `operator[]` or `at()` member functions.
 ```c++
 for(auto i = 0u; i < A.size(); ++i)
   A[i] = i; // or A.at(i) = i;
 ```
-
-
+The user can read from and write to the tensor with a **mutli-index** using the `at()` member function only.
+```c++
+for(auto i = 0u; i < A.size(2); ++i)
+  for(auto j = 0u; j < A.size(1); ++j)
+    for(auto k = 0u; k < A.size(0); ++k)
+      C.at(k,j,i) = A.at(i,j,k); // transposing A
+```
+The user can also call the low-level `data()` member functions that returns a pointer to the first element of the one-dimensional storage array. 
 
 ### Reshaping
 
