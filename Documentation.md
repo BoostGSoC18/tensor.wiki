@@ -70,7 +70,7 @@ There are three types of expression templates that are defined in [expression.hp
 3. The templated class `unary_tensor_expression` contains a constant reference to an expression that can be evaluated by using the access operator. It inherits from `tensor_expression`.
 
 ### Expression Generation
-Tensor expressions are generated when binary or unary entrywise operations (see the [above](https://github.com/BoostGSoC18/tensor/wiki/Documentation/_edit#entrywise-operations) description) are encountered. 
+Tensor expressions are generated when binary or unary entrywise operations are encountered. 
 
 
 | Operator Type               | Operand                    |Tensor Expression Type     | Example       |
