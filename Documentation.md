@@ -20,9 +20,11 @@ The implementation of a tensor is adjusted from the definition provided by [Math
 "Tensors are generalizations of scalars (that have no indices), vectors (that have exactly one index), and matrices (that have exactly two indices) to an arbitrary number of indices."
 
 
-Therefore, the templated class tensor is the base container for dense tensors and also a proxy of a one-dimensional sequence container with random-access. Every element `A(i1 i1,i2,…,ip)` of a `p`-order `(n1xn2x...xnp)`-dimensional tensor `A` is mapped to `j`-th element of a one-dimensional sequence container. The mapping to and usage of a one-dimensional sequence container simplifies the management of memory. However, it is not necessary and other types of implementations could be thought of. 
+Therefore, the templated class tensor is the base container for dense tensors and also a proxy of a one-dimensional sequence container with random-access. Every element `A(i1 i1,i2,…,ip)` of a `p`-order `(n1xn2x...xnp)`-dimensional tensor `A` is mapped to `j`-th element of a one-dimensional sequence container. The mapping to and usage of a one-dimensional sequence container simplifies the management of memory. However, it is not necessary and other types of implementations could be thought of.
 
-This implementation of tensor supports the first-order and last-order orientation where the elements along first- or last-dimension, respectively. In case of the two dimensions, first-order and last-order correspond with the column-major and row-major formats. A detailed description of the template parameters, member types and member functions are given in [tensor.html](https://github.com/BoostGSoC18/tensor/blob/tensor/doc/tensor.html).
+This implementation of tensor supports the first-order and last-order orientation where the elements along first- or last-dimension, respectively. In case of the two dimensions, first-order and last-order correspond with the column-major and row-major formats. A detailed description of the template parameters, member types and member functions are given in [tensor.html](https://github.com/BoostGSoC18/tensor/blob/tensor/doc/tensor.html).  
+
+
 
 ```c++
 template<class T, class F=first_order, class A=std::vector<T,std::allocator<T>>>
@@ -157,7 +159,7 @@ Comparison operations compare tensor elements with the same multi-index. The ope
 
 ### Special Functions
 
-The following free tensor functions are implemented in [functions.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/functions.hpp). Internally they call generic functions, defined in [multiplication.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/multiplication.hpp) and [algorithms.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/algorithms.hpp), that are implemented in terms of pointers, strides and offsets. Note that the functions are evaluated immediately and no expression object is generated. Note that you can combine entrywise and compare operations as well as computed assignments with these free functions.
+The following free tensor functions are implemented in [functions.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/functions.hpp). Internally they call generic functions, defined in [multiplication.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/multiplication.hpp) and [algorithms.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/algorithms.hpp), that are implemented in terms of pointers, strides and offsets. Note that the functions are evaluated immediately and no expression object is generated and that you can combine entrywise and compare operations as well as computed assignments with these free functions.
 
 | Operations                 |Operators       | Example                    |
 | ---------------------------|----------------|----------------------------|
@@ -168,12 +170,17 @@ The following free tensor functions are implemented in [functions.hpp](https://g
 | Inner Product              | `inner_prod()` |`auto a = inner_prod(X,Y);`|
 | Outer Product              | `outer_prod()` |`auto Z = outer_prod(X,Y);`|
 
+Examples for the usage of special functions are given in [example_prod_expressions.cpp](https://github.com/BoostGSoC18/tensor/blob/tensor/examples/tensor/example_prod_expressions.cpp).
+
 ### Einstein Notation
-Repeating the description provided by [Mathworld](http://mathworld.wolfram.com/EinsteinSummation.html), "Einstein summation is a notational convention for simplifying expressions including summations of vectors, matrices, and general tensors. There are essentially three rules of Einstein summation notation, namely:
+Repeating the description provided by [Mathworld](http://mathworld.wolfram.com/EinsteinSummation.html):
+
+"Einstein summation is a notational convention for simplifying expressions including summations of vectors, matrices, and general tensors. There are essentially three rules of Einstein summation notation, namely:"
 1. Repeated indices are implicitly summed over.
 2. Each index can appear at most twice in any term.
-3. Each term must contain identical non-repeated indices."
+3. Each term must contain identical non-repeated indices.
 
+This implementation provides a convient mechanism to denote tensor contractions and the corresponding tensor contraction operations are called. We povide 27 `Index` instances, `_`,`_a`,`_b`,...,`_y`,`_z`, in the `boost::numeric::ublas::indices` namespace for this purpose. The implementation can be found in [einstein.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/einstein.hpp). Using those indices and the overloaded access member function `operator()` of the tensor tempalte class. The positioning of indices, namely contravariant (upper) and covariant (lower) is neglected. 
 
 
 
