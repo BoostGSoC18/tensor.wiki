@@ -38,6 +38,14 @@ According to my project proposal, I have defined **seven** milestones each of wh
 6. [Einstein Notation](https://github.com/BoostGSoC18/tensor/milestone/6) with completed [tasks](https://github.com/BoostGSoC18/tensor/milestone/6?closed=1)
 7. [Documentation](https://github.com/BoostGSoC18/tensor/milestone/7) with the completed [tasks](https://github.com/BoostGSoC18/tensor/milestone/7?closed=1)
 
+
+#### Proposals for uBLAS
+Important discussion topics and proposals for uBLAS can be found on the kanban board [proposals](https://github.com/BoostGSoC18/tensor/projects/1#column-2788019) column.
+
+#### Future Work for uBLAS.Tensor project
+Future work for this tensor extentsion of uBLAS can be found on the kanban board [future work](https://github.com/BoostGSoC18/tensor/projects/1#column-2802493) column.
+
+
 ***
 
 ### Implementation
@@ -57,17 +65,14 @@ Details about implementation and design differing from the development branch is
 #### Documentation
 The documentation of the code is described on the [documentation](https://github.com/BoostGSoC18/tensor/wiki/Documentation#general) page.
 
+#### Unit-Tests
+The extension is heavily tested using the latest features of the [boost test library](https://www.boost.org/doc/libs/1_67_0/libs/test/doc/html/index.html) where almost all tests are templated for data type template parameter using fixtures for different shape extents. All tests are stored in [test/tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/test/tensor)
+
 #### Example Code
 Example code is placed in the [example](https://github.com/BoostGSoC18/tensor/tree/tensor/examples/tensor) folder.
 
 #### Diff Comparison
 A diff comparison between the development branch and this tensor branch is given [here](https://github.com/boostorg/ublas/compare/develop...BoostGSoC18:tensor). The tensor branch can be **automatically merged**.
-
-#### Proposals for uBLAS
-Important discussion topics and proposals for uBLAS can be found on the kanban board [proposals](https://github.com/BoostGSoC18/tensor/projects/1#column-2788019) column.
-
-#### Future Work for uBLAS.Tensor project
-Future work for this tensor extentsion of uBLAS can be found on the kanban board [future work](https://github.com/BoostGSoC18/tensor/projects/1#column-2802493) column.
 
 
 ***
