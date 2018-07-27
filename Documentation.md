@@ -16,7 +16,7 @@ using namespace boost::numeric::ublas;
 
 ## Tensor
 
-The templated class tensor is the base container for dense tensors and also a proxy of a one-dimensional sequence container with random-access. Every element `A(i1 i1,i2,…,ip)` of a `p`-order `(n1xn2x...xnp)`-dimensional tensor `A` is mapped to `j`-th element of a one-dimensional sequence container. The tensor supports the first-order and last-order orientation where the elements along first- or last-dimension, respectively. In case of the two dimensions, first-order and last-order correspond with the column-major and row-major formats. A detailed description of the templateparameters, member types and member functions are given in [tensor.html](https://github.com/BoostGSoC18/tensor/blob/tensor/doc/tensor.html).
+The templated class tensor is the base container for dense tensors and also a proxy of a one-dimensional sequence container with random-access. Every element `A(i1 i1,i2,…,ip)` of a `p`-order `(n1xn2x...xnp)`-dimensional tensor `A` is mapped to `j`-th element of a one-dimensional sequence container. The tensor supports the first-order and last-order orientation where the elements along first- or last-dimension, respectively. In case of the two dimensions, first-order and last-order correspond with the column-major and row-major formats. A detailed description of the template parameters, member types and member functions are given in [tensor.html](https://github.com/BoostGSoC18/tensor/blob/tensor/doc/tensor.html).
 
 ```c++
 template<class T, class F=first_order, class A=std::vector<T,std::allocator<T>>>
@@ -40,13 +40,23 @@ tensor<float> A = matrix<float>(3,4) + 4;
 // Constructs a 2-order tensor from a tensor expression.
 tensor<float> A = matrix<float>(3,4) + tensor<float>{3,4};
 ``` 
+### Accessing Elements
 
-### Indexing
+Users of the tensor object can access elements can be done either with a single-index accessing the underlying one-dimensional container or with a multi-index that is translated into a single-index. In case of the single-index read or write access, one can use the `operator[]` or `at()` member function.
+```c++
+for(auto i = 0u; i < A.size(); ++i)
+  A[i] = i; // or A.at(i) = i;
+```
+
+
 
 ### Reshaping
 
 ### Formatted Output
 
+### Interoperability
+
+The interoperablility with the C++ standard library is 
 
 
 ## Tensor Operations
