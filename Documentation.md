@@ -1,6 +1,18 @@
-## General
+## Preliminary
 
 Following the documentation style of Boost.uBLAS, the HTML documentation is in the [doc](https://github.com/BoostGSoC18/tensor/tree/tensor/doc) and [doc/tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/doc/tensor) directories. Additionally, most functions and data structures are doxygen documented. This page shall provide an overview and demonstrate how uBLAS was extended with tensors. Note that complete examples are found in [examples/tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/examples/tensor) directory.
+
+***
+
+In order to use all features of this work, only [tensor.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor.hpp) needs to be included.
+```c++
+#include <boost/numeric/ublas/tensor.hpp>
+```
+For the following examples we also assume that the using-directive is set. 
+```c++
+using namespace boost::numeric::ublas;
+```
+
 
 ## Tensor
 
@@ -12,17 +24,28 @@ class tensor;
 ```
 
 ### Constructing
-
+There are several constructors available in order to generate an instance of the tensor template class. The most simple ones are exemplified below.
 ```c++
-// 3-order tensor with shape extents (3,4,2)
+// Constructs a 3-order tensor with shape extents (3,4,2). Elements are stored in the first-order layout
 auto A = tensor<float>{3,4,2}; 
-// 4-order tensor with shape extents (5,4,3,2)
+// Constructs a 4-order tensor with shape extents (5,4,3,2). Elements are stored in the last-order layout
 auto B = tensor<std::complex<double>,last_order>(shape{5,4,3,2});
 ```
+The shape object is an auxiliary class with which dimension extents are stored. Further documentation is given in [extents.html](https://github.com/BoostGSoC18/tensor/blob/tensor/doc/tensor/extents.html). The user can copy or move construct a tensor object from tensor, matrix and vector expressions. The resulting tensor extents are automatically extracted from the expression.
+```c++
+// Constructs a 2-order tensor from a matrix expression.
+tensor<float> A = matrix<float>(3,4) + 4;
+// Constructs a 2-order tensor from a tensor expression.
+tensor<float> A = matrix<float>(3,4) + tensor<float>{3,4};
+``` 
 
 ### Indexing
 
 ### Reshaping
+
+### Formatted Output
+
+
 
 ## Tensor Operations
 
