@@ -89,4 +89,4 @@ Other tensor operations such as [computed assignments](https://github.com/BoostG
 
 ### Smart Expression Evaluation
 
-As an addition and experiment 
+As an addition tensor shapes are retrieved and investigated before evaluation. This is done by using the `if constexpr` expression of the C++17 standard where an instance of an expression template is analyzed. The analysis traverses the expression tree and tests if all tensor shape extents of unary or binary tensor operations are the same. The implementation is found in [tensor/expression_evaluation.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/expression_evaluation.hpp).
