@@ -69,8 +69,8 @@ There are three types of expression templates that are defined in [expression.hp
 2. The templated class `binary_tensor_expression` contains a constant reference to a left and right expression that can be evaluated by using the access operator. It inherits from `tensor_expression`.
 3. The templated class `unary_tensor_expression` contains a constant reference to an expression that can be evaluated by using the access operator. It inherits from `tensor_expression`.
 
-### Expression Generation
-Tensor expressions are generated when binary or unary entrywise operations are encountered. 
+### GEneration of an Expression Template Instance
+Instances of [tensor expressions](https://github.com/BoostGSoC18/tensor/wiki/Documentation/#expression-template-types) are generated when binary or unary entrywise operations are encountered. 
 
 
 | Operator Type               | Operand                    |Tensor Expression Type     | Example       |
