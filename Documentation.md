@@ -14,7 +14,7 @@ Following the documentation style of Boost.uBLAS, the HTML documentation is in t
 
 ### Entrywise Arithmetic Operations
 
-Entrywise arithmetic tensor operations perform a binary or unary operations on tensor, matrix and vector elements with the same multi-index. The operators are overloaded and implemented in [operators_arithmetic.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/operators_arithmetic.hpp). Consequently all objects must have the same shape. Note that none of the operators evaluate the expression but rather construct an expression template with respect to the operation. Expression templates are evaluated when the assignment operator of the tensor is encountered.
+Entrywise arithmetic tensor operations perform a binary or unary operations on tensor, matrix and vector elements with the same multi-index. The operators are overloaded and implemented in [tensor/operators_arithmetic.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/operators_arithmetic.hpp). Consequently all objects must have the same shape. Note that none of the operators evaluate the expression but rather construct an expression template with respect to the operation. Expression templates are evaluated when the assignment operator of the tensor is encountered.
 
 | Operations                      |Operators         | Example  |
 | --------------------------------|:----------------:|----------|
@@ -26,7 +26,7 @@ Entrywise arithmetic tensor operations perform a binary or unary operations on t
 
 ### Computed Assignment
 
-Tensor assignments perform a binary or unary operations on tensor, matrix and vector elements with the same multi-index. The operators are overloaded and implemented in [operators_arithmetic.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/operators_arithmetic.hpp). Note that the implementation evaluates the expression.
+Tensor assignments perform a binary or unary operations on tensor, matrix and vector elements with the same multi-index. The operators are overloaded and implemented in [tensor/operators_arithmetic.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/operators_arithmetic.hpp). Note that the implementation evaluates the expression.
 
 
 | Operations                         |Operators         | Example             |
@@ -37,7 +37,7 @@ Tensor assignments perform a binary or unary operations on tensor, matrix and ve
 
 ### Comparison
 
-Comparison operations compare tensor elements with the same multi-index. The operators are overloaded and implemented in [operators_comparison.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/operators_comparison.hpp). Consequently all objects must have the same shape. Note that all comparisons are evaluated when the compare operator is encountered and expression objects are not generated.
+Comparison operations compare tensor elements with the same multi-index. The operators are overloaded and implemented in [tensor/operators_comparison.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/operators_comparison.hpp). Consequently all objects must have the same shape. Note that all comparisons are evaluated when the compare operator is encountered and expression objects are not generated.
 
 | Operations                      |Operators           | Example  |
 | --------------------------------|:------------------:|----------|
@@ -47,7 +47,7 @@ Comparison operations compare tensor elements with the same multi-index. The ope
 
 ### Special Functions
 
-The following free tensor functions are implemented in [functions.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/functions.hpp). Internally they call generic functions, defined in [multiplication.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/multiplication.hpp) and [algorithms.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/algorithms.hpp), that are implemented in terms of pointers, strides and offsets. Note that the functions are evaluated immediately and no expression object is generated. Note that you can combine entrywise and compare operations as well as computed assignments with these free functions.
+The following free tensor functions are implemented in [tensor/functions.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/functions.hpp). Internally they call generic functions, defined in [multiplication.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/multiplication.hpp) and [algorithms.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/algorithms.hpp), that are implemented in terms of pointers, strides and offsets. Note that the functions are evaluated immediately and no expression object is generated. Note that you can combine entrywise and compare operations as well as computed assignments with these free functions.
 
 | Operations                 |Operators       | Example                    |
 | ---------------------------|----------------|----------------------------|
@@ -63,7 +63,7 @@ The following free tensor functions are implemented in [functions.hpp](https://g
 ## Expressions
 
 ### Expression Template Types
-There are three types of expression templates that are defined in [expression.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/expression.hpp). A more detailed documentation of tensor expressions is given in [tensor_expression.html](https://github.com/BoostGSoC18/tensor/blob/tensor/doc/tensor/tensor_expression.html).
+There are three types of expression templates that are defined in [tensor/expression.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/expression.hpp). A more detailed documentation of tensor expressions is given in [tensor_expression.html](https://github.com/BoostGSoC18/tensor/blob/tensor/doc/tensor/tensor_expression.html).
 
 1. The templated class `tensor_expression` is required to be a public base of the `tensor`, `binary_tensor_expression` and `unary_tensor_expression` classes. It inherits from `ublas_expression`.
 2. The templated class `binary_tensor_expression` contains a constant reference to a left and right expression that can be evaluated by using the access operator. It inherits from `tensor_expression`.
@@ -83,4 +83,10 @@ Instances of [tensor expressions](https://github.com/BoostGSoC18/tensor/wiki/Doc
 
 ### Expression Evaluation
 
-Expressions are evaluated at latest when the assignment operator is encountered. The evaluation time depends on their types. [Entrywise arithmetic tensor operations](https://github.com/BoostGSoC18/tensor/wiki/Documentation/#entrywise-arithmetic-operations) generate expression objects and are evaluated when the assignment operator is encountered. Other tensor operations such as [computed assignments](https://github.com/BoostGSoC18/tensor/wiki/Documentation/#computed-assignment), [comparison operations](https://github.com/BoostGSoC18/tensor/wiki/Documentation/#comparison) and [special functions](https://github.com/BoostGSoC18/tensor/wiki/Documentation/#special-functions) expression objects are immediately evaluated without generating expression objects. 
+Expressions are evaluated at latest when the assignment operator is encountered. The evaluation time depends on their types. [Entrywise arithmetic tensor operations](https://github.com/BoostGSoC18/tensor/wiki/Documentation/#entrywise-arithmetic-operations) generate expression objects and are evaluated when the assignment operator is encountered. The evaluation functions are located in [tensor/expression_evaluation.hpp](https://github.com/BoostGSoC18/tensor/blob/tensor/include/boost/numeric/ublas/tensor/expression_evaluation.hpp)
+
+Other tensor operations such as [computed assignments](https://github.com/BoostGSoC18/tensor/wiki/Documentation/#computed-assignment), [comparison operations](https://github.com/BoostGSoC18/tensor/wiki/Documentation/#comparison) and [special functions](https://github.com/BoostGSoC18/tensor/wiki/Documentation/#special-functions) expression objects are immediately evaluated without generating expression objects. 
+
+### Smart Expression Evaluation
+
+As an addition and experiment 
