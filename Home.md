@@ -63,7 +63,7 @@ With only few [exceptions](), the original code of the uBLAS's development branc
 Details about implementation and design differing from the development branch is given [here](https://github.com/BoostGSoC18/tensor/wiki/Modification).
 
 #### Documentation
-The documentation of the code is described on the [documentation](https://github.com/BoostGSoC18/tensor/wiki/Documentation#general) page.
+An overview of the code is described on the [documentation](https://github.com/BoostGSoC18/tensor/wiki/Documentation#general) page. Template class and function interfaces are also explained in more detail in HTML format within [doc](https://github.com/BoostGSoC18/tensor/tree/tensor/doc) folder.
 
 #### Unit-Tests
 The extension is heavily tested using the latest features of the [boost test library](https://www.boost.org/doc/libs/1_67_0/libs/test/doc/html/index.html) where almost all tests are templated for data type template parameter using fixtures for different shape extents. All tests are stored in [test/tensor](https://github.com/BoostGSoC18/tensor/tree/tensor/test/tensor).
