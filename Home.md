@@ -51,7 +51,7 @@ Future work for this tensor extentsion of uBLAS can be found on the kanban board
 ### Implementation
 
 #### Branch
-All the branch information during the whole process of GSoC 2018, including issues, milestones and the kanban board are in the branch [tensor](https://github.com/BoostGSoC18/tensor) that is a fork of [uBLAS](https://github.com/boostorg/ublas). My total contribution (number of total commits, etc.) can be viewed [here](https://github.com/BoostGSoC18/tensor/graphs/contributors).
+All the branch information during the whole process of GSoC 2018, including issues, milestones and the kanban board are in the branch [tensor](https://github.com/BoostGSoC18/tensor) that is a fork of [uBLAS](https://github.com/boostorg/ublas) and for which this wiki is written for. My total contribution (number of total commits, etc.) can be viewed [here](https://github.com/BoostGSoC18/tensor/graphs/contributors).
 
 #### Commit List
 The commit list can be found [here](https://github.com/BoostGSoC18/tensor/commits).
