@@ -15,8 +15,14 @@ using namespace boost::numeric::ublas;
 
 
 ## Tensor
+The implementation of a tensor is adjusted from the definition provided by [Mathworld](http://mathworld.wolfram.com/Tensor.html):
 
-The templated class tensor is the base container for dense tensors and also a proxy of a one-dimensional sequence container with random-access. Every element `A(i1 i1,i2,…,ip)` of a `p`-order `(n1xn2x...xnp)`-dimensional tensor `A` is mapped to `j`-th element of a one-dimensional sequence container. The tensor supports the first-order and last-order orientation where the elements along first- or last-dimension, respectively. In case of the two dimensions, first-order and last-order correspond with the column-major and row-major formats. A detailed description of the template parameters, member types and member functions are given in [tensor.html](https://github.com/BoostGSoC18/tensor/blob/tensor/doc/tensor.html).
+"Tensors are generalizations of scalars (that have no indices), vectors (that have exactly one index), and matrices (that have exactly two indices) to an arbitrary number of indices."
+
+
+Therefore, the templated class tensor is the base container for dense tensors and also a proxy of a one-dimensional sequence container with random-access. Every element `A(i1 i1,i2,…,ip)` of a `p`-order `(n1xn2x...xnp)`-dimensional tensor `A` is mapped to `j`-th element of a one-dimensional sequence container. The mapping to and usage of a one-dimensional sequence container simplifies the management of memory. However, it is not necessary and other types of implementations could be thought of. 
+
+This implementation of tensor supports the first-order and last-order orientation where the elements along first- or last-dimension, respectively. In case of the two dimensions, first-order and last-order correspond with the column-major and row-major formats. A detailed description of the template parameters, member types and member functions are given in [tensor.html](https://github.com/BoostGSoC18/tensor/blob/tensor/doc/tensor.html).
 
 ```c++
 template<class T, class F=first_order, class A=std::vector<T,std::allocator<T>>>
@@ -163,6 +169,13 @@ The following free tensor functions are implemented in [functions.hpp](https://g
 | Outer Product              | `outer_prod()` |`auto Z = outer_prod(X,Y);`|
 
 ### Einstein Notation
+Repeating the description provided on wolfram page, "Einstein summation is a notational convention for simplifying expressions including summations of vectors, matrices, and general tensors. There are essentially three rules of Einstein summation notation, namely:
+1. Repeated indices are implicitly summed over.
+2. Each index can appear at most twice in any term.
+3. Each term must contain identical non-repeated indices."
+
+
+
 
 ## Expression Templates
 
