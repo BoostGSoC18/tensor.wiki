@@ -72,7 +72,7 @@ The extension is heavily tested using the latest features of the [boost test lib
 Example code is placed in the [example](https://github.com/BoostGSoC18/tensor/tree/tensor/examples/tensor) folder.
 
 #### Diff Comparison
-A diff comparison between the development branch and this tensor branch is given [here](https://github.com/boostorg/ublas/compare/develop...BoostGSoC18:tensor). The tensor branch can be **automatically merged**.
+A diff comparison between the development branch and this tensor branch is given [here](https://github.com/boostorg/ublas/compare/develop...BoostGSoC18:tensor). The tensor branch can be **automatically merged** into the development branch.
 
 
 ***
