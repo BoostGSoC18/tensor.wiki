@@ -13,6 +13,13 @@ class tensor;
 
 ### Constructing
 
+```c++
+// 3-order tensor with shape extents (3,4,2)
+auto A = tensor<float>{3,4,2}; 
+// 4-order tensor with shape extents (5,4,3,2)
+auto B = tensor<std::complex<double>,last_order>(shape{5,4,3,2});
+```
+
 ### Indexing
 
 ### Reshaping
