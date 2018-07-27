@@ -70,7 +70,7 @@ A.reshape(shape{4,3});  // Eventually, memory is allocated
 If the current size is greater the current number of elements, the container is reduced to its first count elements. If the current size is less than count, additional copies of the specified value are appended.
 
 ### Formatted Output
-The tensor library supports formatted output for convenience by overloading the stream operator `operator<<` of the `std::ostream` class for the tensor tempalte class. The formatted output can be used to interact with Matlab or Octave.
+The tensor library supports formatted output for convenience by overloading the stream operator `operator<<` of the `std::ostream` class for the tensor tempalte class. The formatted output can be copied into Matlab or Octave environment without any modification.
 ```c++
 auto A = tensor<float>{3,4,2};
 std::iota(A.begin(), A.end(), 0.0f);
