@@ -169,6 +169,7 @@ The following free tensor functions are implemented in [functions.hpp](https://g
 | Tensor-Times-Tensor        | `prod()`       |`auto Z = prod(X,Y,{1,3});`, `auto Z = prod(X,Y,{1,3},{4,2});` |
 | Inner Product              | `inner_prod()` |`auto a = inner_prod(X,Y);`|
 | Outer Product              | `outer_prod()` |`auto Z = outer_prod(X,Y);`|
+| Frobenius Norm             | `norm()`       |`auto a = norm(X);`|
 
 Examples for the usage of special functions are given in [example_prod_expressions.cpp](https://github.com/BoostGSoC18/tensor/blob/tensor/examples/tensor/example_prod_expressions.cpp).
 
