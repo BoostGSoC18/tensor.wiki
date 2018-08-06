@@ -170,6 +170,9 @@ The following free tensor functions are implemented in [functions.hpp](https://g
 | Inner Product              | `inner_prod()` |`auto a = inner_prod(X,Y);`|
 | Outer Product              | `outer_prod()` |`auto Z = outer_prod(X,Y);`|
 | Frobenius Norm             | `norm()`       |`auto a = norm(X);`|
+| Extract Real Values        | `real()`       |`auto Y = real(X);`|
+| Extract Imaginary Values   | `imag()`       |`auto Y = imag(X);`|
+| Compute Complex Conjugate  | `conj()`       |`auto Y = conj(X);`|
 
 Examples for the usage of special functions are given in [example_prod_expressions.cpp](https://github.com/BoostGSoC18/tensor/blob/tensor/examples/tensor/example_prod_expressions.cpp).
 
